@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Party Pic Bingo Support</title>
+    <meta
+      name="description"
+      content="Help and contact for Party Pic Bingo, the photo bingo party game for iPhone and iPad."
+    >
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #19131b;
+        --muted: #6d6270;
+        --paper: #fff9fc;
+        --surface: #ffffff;
+        --line: #eadfe9;
+        --pink: #ff2e78;
+        --purple: #7a33f2;
+        --teal: #00aeb0;
+        --orange: #ff9826;
+        --shadow: 0 24px 70px rgba(58, 28, 62, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", Avenir, system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 46, 120, 0.18), transparent 34rem),
+          radial-gradient(circle at top right, rgba(122, 51, 242, 0.14), transparent 30rem),
+          linear-gradient(180deg, #fff3fb 0, var(--paper) 22rem, #f7f4f8 100%);
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--purple);
+        font-weight: 700;
+        text-decoration-thickness: 0.09em;
+        text-underline-offset: 0.18em;
+      }
+
+      .page {
+        width: min(100% - 32px, 940px);
+        margin: 0 auto;
+        padding: 56px 0;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 26px;
+      }
+
+      .brand-mark {
+        width: 92px;
+        aspect-ratio: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        padding: 14px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        box-shadow: var(--shadow);
+        transform: rotate(-1.5deg);
+      }
+
+      .brand-mark span {
+        display: block;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.88);
+      }
+
+      .brand-mark span:nth-child(5) {
+        position: relative;
+        background: #ffd51f;
+      }
+
+      .brand-mark span:nth-child(5)::after {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border: 3px solid var(--purple);
+        border-radius: 50%;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--pink);
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .summary {
+        max-width: 720px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+      }
+
+      .policy {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      nav {
+        position: sticky;
+        top: 18px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.76);
+        backdrop-filter: blur(14px);
+      }
+
+      nav p {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      nav a {
+        display: block;
+        padding: 7px 0;
+        color: var(--ink);
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+
+      main {
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .callout {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 18px;
+        margin-bottom: 26px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255, 46, 120, 0.11), rgba(0, 174, 176, 0.10));
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 1.02rem;
+      }
+
+      .callout p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: white;
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        font-weight: 900;
+      }
+
+      section {
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      section:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.35rem, 3vw, 1.9rem);
+        line-height: 1.12;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 0 0 12px;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 0;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          width: min(100% - 24px, 940px);
+          padding: 34px 0;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .brand-mark {
+          width: 74px;
+          border-radius: 20px;
+        }
+
+        .policy {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          position: static;
+        }
+
+        main {
+          padding: 20px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+    <style>
+      /* Support page additions */
+      h3 { margin: 22px 0 6px; font-size: 1.05rem; line-height: 1.35; }
+      .contact-button {
+        display: inline-block; margin: 6px 0 4px; padding: 12px 20px; border-radius: 999px;
+        background: currentColor; text-decoration: none; font-weight: 700;
+      }
+      .contact-button span { color: #fff; }
+      .path { white-space: nowrap; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Support</p>
+          <h1>Party Pic Bingo</h1>
+          <p class="summary">
+            Help with boards, photos, Party Race and sharing. If your answer isn't here,
+            email us and we'll sort it out.
+          </p>
+          <div class="meta" aria-label="App details">
+            <span class="pill">iPhone and iPad</span>
+            <span class="pill">iOS 17 or later</span>
+            <span class="pill">Works offline</span>
+          </div>
+        </div>
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </header>
+
+      <div class="policy">
+        <nav aria-label="Support sections">
+          <p>Sections</p>
+          <a href="#contact">Contact</a>
+          <a href="#start">Getting Started</a>
+          <a href="#photos">Photos and Film</a>
+          <a href="#party-race">Party Race</a>
+          <a href="#sharing">Invites and Sharing</a>
+          <a href="#data">Your Data</a>
+          <a href="partypicbingo.html">Privacy Policy</a>
+          <a href="index.html">All Apps</a>
+        </nav>
+
+        <main>
+          <section id="contact">
+            <h2>Contact</h2>
+            <p>
+              Email us and say what happened, which iPhone or iPad you use, and your iOS version:
+            </p>
+            <p>
+              <a class="contact-button" href="mailto:waldnerclaw@gmail.com?subject=Party%20Pic%20Bingo%20support"><span>waldnerclaw@gmail.com</span></a>
+            </p>
+            <p>
+              We usually reply within 1&ndash;2 days. Party Pic Bingo keeps your photos and games
+              on your device, so we can't see them.
+            </p>
+          </section>
+
+          <section id="start">
+            <h2>Getting Started</h2>
+
+            <h3>How do I start a game?</h3>
+            <p>
+              On Home, start a quick game from your saved defaults, or customize the board first:
+              pick a party theme, a board size (3&times;3, 4&times;4 or 5&times;5), a winning rule,
+              and whether you want a free center square. Then tap any square to see its photo
+              challenge, take the picture, and keep it to fill the square.
+            </p>
+
+            <h3>Does it need Wi-Fi or an account?</h3>
+            <p>
+              No. Party Pic Bingo works offline and has no accounts. Party Race connects nearby
+              devices directly and doesn't use the internet either.
+            </p>
+
+            <h3>Does every player need the app?</h3>
+            <p>
+              Yes. Each player plays on their own iPhone or iPad with Party Pic Bingo installed.
+            </p>
+
+            <h3>I got a square I can't do. Can I swap it?</h3>
+            <p>
+              Each game includes one free swap. Open an empty square and tap
+              <strong>Swap this square</strong> to trade it for another challenge that isn't
+              already on your board.
+            </p>
+
+            <h3>What is Blitz?</h3>
+            <p>
+              An optional 15, 30, 45 or 60 minute clock. When time runs out the board locks, even
+              if the app is closed. The countdown shows on the Lock Screen and in the Dynamic
+              Island.
+            </p>
+
+            <h3>Where is the 21+ Party Night theme?</h3>
+            <p>
+              It's hidden by default. Adults 21 or older can turn it on in the app's
+              <span class="path">Settings &rsaquo; Show 21+ Party Night</span>. Its challenges are
+              staged photos only and never require drinking. Every other built-in theme is PG.
+            </p>
+          </section>
+
+          <section id="photos">
+            <h2>Photos and Film</h2>
+
+            <h3>The camera won't open.</h3>
+            <p>
+              Open the iOS Settings app, go to
+              <span class="path">Privacy &amp; Security &rsaquo; Camera</span>, and make sure
+              Party Pic Bingo is turned on. If you declined camera access earlier, the app also
+              shows an <strong>Open Settings</strong> shortcut.
+            </p>
+
+            <h3>Can I use a photo I already took?</h3>
+            <p>
+              Yes, unless the game was set up with the <strong>Live photos only</strong> rule.
+              Tap <strong>Choose Existing Photo</strong> on the challenge. If that button is
+              missing, turn on <strong>Allow photos from library</strong> in the app's Settings.
+            </p>
+
+            <h3>How do I change the film, or turn the filter off?</h3>
+            <p>
+              The person who created the game picks the film. Choose it when you set up the game,
+              or change it mid-game from the board menu under <strong>Film &amp; Frame</strong>.
+              Pick <strong>Original</strong> for no filter. The change applies to photos taken
+              from then on; photos already on the board keep their look.
+            </p>
+
+            <h3>The photo referee says my photo doesn't match.</h3>
+            <p>
+              The referee only gives an opinion and never blocks a photo, so you can keep it
+              anyway. To turn it off, open the app's
+              <span class="path">Settings &rsaquo; Photo referee</span>.
+            </p>
+
+            <h3>Where are my photos kept?</h3>
+            <p>
+              On your device, inside the app. They are not uploaded anywhere and are only added
+              to your Photos library if you save or share them. The Storage section in the app's
+              Settings shows how much space they use.
+            </p>
+          </section>
+
+          <section id="party-race">
+            <h2>Party Race</h2>
+
+            <h3>How do I race my friends?</h3>
+            <p>
+              Open your board and tap <strong>Race</strong>. Start a race to get a four-letter
+              code, or join a friend's race with their code. Standings update live and a banner
+              announces each new bingo.
+            </p>
+
+            <h3>We can't find each other.</h3>
+            <ul>
+              <li>Turn on Wi-Fi and Bluetooth on every device. You don't need an internet connection.</li>
+              <li>
+                Allow Local Network access: iOS Settings &rsaquo; Privacy &amp; Security &rsaquo;
+                Local Network &rsaquo; Party Pic Bingo.
+              </li>
+              <li>Check that everyone typed the same four-letter code.</li>
+              <li>Stay close together. Party Race is for people at the same party.</li>
+            </ul>
+
+            <h3>How does Best Shot work?</h3>
+            <p>
+              Each player can put up one photo and everyone in the race votes. You can't vote for
+              your own photo, and ties share the crown.
+            </p>
+          </section>
+
+          <section id="sharing">
+            <h2>Invites and Sharing</h2>
+
+            <h3>How do I invite guests?</h3>
+            <p>
+              Tap <strong>Invite</strong> on your board to show a QR code. Guests scan it with the
+              Camera app. <strong>Their Own Boards</strong> deals each guest their own random
+              board from the same theme and puts them in your race.
+              <strong>This Exact Board</strong> gives everyone the same board as you. If your game
+              has a Blitz clock, everyone shares it.
+            </p>
+
+            <h3>How do I send my board to someone?</h3>
+            <p>
+              Open the board menu and choose <strong>Send Board to Friends</strong>. Your friend
+              taps the attached board file, or copies the message and uses
+              <span class="path">Home &rsaquo; Import Shared Board</span>.
+            </p>
+
+            <h3>Can I share my own challenges?</h3>
+            <p>
+              Yes. In the Challenges tab, open the add menu and choose
+              <strong>Share Challenge Pack</strong>. Your friend pastes the message into
+              <strong>Import Challenge Pack</strong> in the same menu. Duplicates are skipped.
+            </p>
+
+            <h3>How do I share the night afterwards?</h3>
+            <p>
+              Tap <strong>Recap</strong> on your board for a slideshow video of the game, or
+              <strong>Photos</strong> to share a single picture, plain or in a frame.
+            </p>
+          </section>
+
+          <section id="data">
+            <h2>Your Data</h2>
+
+            <h3>Will my games move to a new phone?</h3>
+            <p>
+              Games and photos are stored only on the device where you played, and there is no
+              cloud sync. Save or share anything you want to keep before switching devices.
+            </p>
+
+            <h3>How do I delete photos and games?</h3>
+            <p>
+              Deleting a game deletes its photos. To clear everything, use
+              <span class="path">Settings &rsaquo; Delete All Game History</span> in the app.
+              Deleting the app removes everything it stored.
+            </p>
+
+            <h3>I changed the built-in challenges and want them back.</h3>
+            <p>
+              Use <span class="path">Settings &rsaquo; Restore Built-In Challenges</span>. It
+              resets and re-enables the built-in challenges without touching the ones you wrote.
+            </p>
+
+            <h3>How do I get a refund?</h3>
+            <p>
+              Apple handles all App Store purchases. Request a refund at
+              <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.
+            </p>
+
+            <p>
+              Read the full <a href="partypicbingo.html">privacy policy</a>.
+            </p>
+          </section>
+        </main>
+      </div>
+
+      <footer>
+        &copy; 2026 Party Pic Bingo. All rights reserved.
+      </footer>
+    </div>
+  </body>
+</html>

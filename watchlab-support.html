@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WatchLab Support</title>
+<meta name="description" content="Help and contact for WatchLab, the dashboard for services you host yourself.">
+<style>
+  :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --accent: #6e5cf0; --rule: #e5e5ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0a0a0f; --fg: #f5f5f7; --muted: #a1a1a6; --accent: #a397ff; --rule: #2c2c34; }
+  }
+  body { background: var(--bg); color: var(--fg); margin: 0;
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); font-size: 15px; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+  ul { padding-left: 22px; }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WatchLab Support</h1>
+  <p class="muted"><a href="privacy-policy-walds-watchlab.html">Privacy policy</a> · <a href="index.html">All apps</a></p>
+
+  <p><strong>Need a hand?</strong> Most answers are below. If yours isn’t, email <a href="mailto:waldnerclaw@gmail.com?subject=WatchLab%20support">waldnerclaw@gmail.com</a> with the service you’re connecting to, your device and your iOS version. Please don’t send passwords, API keys or tokens.</p>
+  <p class="muted">We usually reply within 1–2 days. WatchLab talks directly to your servers, so we can’t see them or your settings.</p>
+
+  <h2>Connecting</h2>
+
+  <h3>How do I add a service?</h3>
+  <p>Tap the gear to open Settings, choose <strong>Add Service</strong>, pick the service, and enter its address and its API key or sign-in. Tap <strong>Test Connection</strong> before you save.</p>
+
+  <h3>WatchLab can’t reach my server.</h3>
+  <ul>
+    <li>Check the address, including the port. If you leave out the scheme, WatchLab uses <code>http://</code>. Type <code>https://</code> if your server expects it.</li>
+    <li>Make sure your iPhone or iPad can reach the server: on the same network, or with your VPN connected.</li>
+    <li>Check the API key or sign-in. If the service shows a sign-in or authentication error, the server answered but refused the credentials.</li>
+    <li>Behind a reverse proxy that needs extra headers? Use <strong>Add Custom Header</strong> on the service.</li>
+    <li>Using a self-signed certificate? Turn on <strong>Allow Untrusted Certificate</strong> for that service. This makes the connection less secure, so only use it on a network you trust.</li>
+  </ul>
+
+  <h3>Can I use WatchLab away from home?</h3>
+  <p>Yes, if your device can reach your servers. WatchLab has no relay or cloud service of its own. It connects directly, so you need a VPN or another way into your network that you set up yourself.</p>
+
+  <h3>My service isn’t on the list.</h3>
+  <p>Add it as a custom app: Settings › Add Service › <strong>Custom App</strong>. Start from a built-in template, fetch a definition from your server or a link, or paste your own. Before you save, WatchLab lists every request the definition can make, and it can only talk to the server address you enter.</p>
+
+  <h2>Alerts</h2>
+
+  <h3>Alerts arrive late, or not at all.</h3>
+  <p>WatchLab checks your servers itself. There is no push service. It checks every 2 minutes while the app is open, and otherwise whenever iOS runs Background App Refresh, so alerts are not instant.</p>
+  <ul>
+    <li>Allow notifications for WatchLab in iOS Settings.</li>
+    <li>Turn on Background App Refresh: iOS Settings › General › Background App Refresh.</li>
+    <li>Low Power Mode pauses background refresh.</li>
+    <li>Check which alerts are switched on in WatchLab’s Settings › Alerts.</li>
+  </ul>
+
+  <h3>I get a “service down” alert when my VPN drops.</h3>
+  <p>When the VPN disconnects, your servers really are unreachable from the device. Version 1.1 raises fewer of these false alarms, so update if you’re on an older version.</p>
+
+  <h2>Your data</h2>
+
+  <h3>Where are my passwords and API keys?</h3>
+  <p>In the iOS Keychain on this device only. They never sync to iCloud and are only sent to the server they belong to. On a new device you’ll need to enter them again.</p>
+
+  <h3>How do I lock the app?</h3>
+  <p>Turn on <strong>App Lock</strong> in WatchLab’s Settings to require Face ID. Your device needs a passcode for this to work.</p>
+
+  <h3>Posters are missing.</h3>
+  <p>Posters load from public artwork servers using addresses your own servers provide, so they need an internet connection even when your servers are on your local network.</p>
+
+  <h3>How do I get a refund?</h3>
+  <p>Apple handles all App Store purchases. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+  <hr>
+  <p class="muted">WatchLab is an independent app and is not affiliated with or endorsed by any of the projects or services it connects to. Read the <a href="privacy-policy-walds-watchlab.html">privacy policy</a>.</p>
+</main>
+</body>
+</html>
