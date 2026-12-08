@@ -129,11 +129,19 @@
             font-size: 0.9rem;
             line-height: 1.5;
         }
-        .arrow {
+        .links {
             margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 20px;
+        }
+        .arrow {
             font-size: 0.9rem;
             font-weight: 500;
+            text-decoration: none;
+            padding: 6px 0;
         }
+        .arrow:hover { text-decoration: underline; }
         .card--leveling .arrow { color: var(--accent-blue); }
         .card--chaos .arrow { color: var(--accent-amber); }
         .card--bingo .arrow { color: var(--accent-pink); }
@@ -180,57 +188,78 @@
 <body>
     <div class="container">
         <h1>Privacy Policies</h1>
-        <p class="subtitle">Select an app to view its privacy policy and legal information.</p>
+        <p class="subtitle">Select an app to view its privacy policy or get support.</p>
 
         <div class="cards">
-            <a href="leveling-privacy-policy.html" class="card card--leveling">
+            <div class="card card--leveling">
                 <span class="pill">Leveling - IRL Quests</span>
                 <h2>Leveling - IRL Quests</h2>
                 <p>Privacy policy, disclaimers, and terms for the Leveling app.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="leveling-privacy-policy.html">View policy &rarr;</a>
+                    <a class="arrow" href="support.html">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="chaos-cards-privacy-policy.html" class="card card--chaos">
+            <div class="card card--chaos">
                 <span class="pill">Chaos Cards</span>
                 <h2>Chaos Cards</h2>
                 <p>Privacy policy and legal information for Chaos Cards.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="chaos-cards-privacy-policy.html">View policy &rarr;</a>
+                    <a class="arrow" href="chaos-cards-support.html">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="partypicbingo.html" class="card card--bingo">
+            <div class="card card--bingo">
                 <span class="pill">Party Pic Bingo</span>
                 <h2>Party Pic Bingo</h2>
                 <p>Privacy policy for the Party Pic Bingo photo party game.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="partypicbingo.html">View policy &rarr;</a>
+                    <a class="arrow" href="partypicbingo-support.html">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="PartyConfessional.html" class="card card--confessional">
+            <div class="card card--confessional">
                 <span class="pill">Unscripted</span>
                 <h2>Unscripted</h2>
                 <p>Privacy policy for the Unscripted party video booth app (formerly Party Confessional).</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="PartyConfessional.html">View policy &rarr;</a>
+                    <a class="arrow" href="unscripted-support.html">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="privacy-policy-walds-watchlab.html" class="card card--watchlab">
+            <div class="card card--watchlab">
                 <span class="pill">WatchLab</span>
                 <h2>WatchLab</h2>
                 <p>Privacy policy for WatchLab, the self-hosted server client.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="privacy-policy-walds-watchlab.html">View policy &rarr;</a>
+                    <a class="arrow" href="watchlab-support.html">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="heirloom-kitchen-privacy-policy.html" class="card card--heirloom">
+            <div class="card card--heirloom">
                 <span class="pill">Heirloom Kitchen</span>
                 <h2>Heirloom Kitchen</h2>
                 <p>Support and privacy policy for Heirloom Kitchen, the family recipe and cooking video keeper.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="heirloom-kitchen-privacy-policy.html">View policy &rarr;</a>
+                    <a class="arrow" href="heirloom-kitchen-privacy-policy.html#support">Support &rarr;</a>
+                </span>
+            </div>
 
-            <a href="rnkd-privacy-policy.html" class="card card--rnkd">
+            <div class="card card--rnkd">
                 <span class="pill">RNKD</span>
                 <h2>RNKD</h2>
                 <p>Privacy policy for the RNKD nearby party game.</p>
-                <span class="arrow">View policy &rarr;</span>
-            </a>
+                <span class="links">
+                    <a class="arrow" href="rnkd-privacy-policy.html">View policy &rarr;</a>
+                    <a class="arrow" href="rnkd-privacy-policy.html#support">Support &rarr;</a>
+                </span>
+            </div>
         </div>
 
         <div class="actions">
